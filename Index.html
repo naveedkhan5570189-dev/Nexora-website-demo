@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Global Real Estate</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
+header{background:#101b32;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#d7b66d}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{padding:85px 7%;background:linear-gradient(120deg,#101b32,#294a78);color:white}
+.hero h1{font-size:48px;max-width:650px;margin:15px 0}
+.hero p{color:#dbe4f2;line-height:1.7;max-width:600px}
+.search{background:white;padding:12px;border-radius:10px;margin-top:28px;display:flex;gap:10px;max-width:850px;flex-wrap:wrap}
+input,select{padding:14px;border:1px solid #ddd;border-radius:6px;flex:1;min-width:130px}
+button{background:#bd9852;color:white;border:0;padding:14px 22px;border-radius:6px;font-weight:bold;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:45px 20px}
+h2{font-size:28px;margin-bottom:12px}
+.sub{color:#68758a;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px #17243b12}
+.photo{height:165px;background:linear-gradient(135deg,#9eafc5,#e1d1b4);display:grid;place-items:center;font-size:55px}
+.info{padding:18px}
+.info h3{margin:10px 0}
+.info p{color:#68758a;line-height:1.6}
+.price{font-size:20px;font-weight:bold;color:#294a78;margin:12px 0}
+.tag{color:#a27c37;font-size:12px;font-weight:bold}
+section{margin-bottom:50px}
+.panel{background:#101b32;color:white;padding:35px;border-radius:12px}
+.panel p{color:#dbe4f2;line-height:1.7;margin:12px 0}
+.building{display:flex;align-items:end;justify-content:center;gap:8px;background:#dce5ef;padding:25px;height:230px;border-radius:10px;margin:20px 0}
+.floor{background:#294a78;color:white;border:2px solid white;padding:22px 15px;cursor:pointer}
+footer{background:#101b32;color:white;text-align:center;padding:30px}
+@media(max-width:600px){.hero h1{font-size:34px}nav a{margin:5px}.hero{padding:55px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEX<span>O</span>RA</div>
+<nav>
+<a href="#buy">Buy</a>
+<a href="#rent">Rent</a>
+<a href="#projects">Projects</a>
+<a href="#explore">3D Explore</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="tag">GLOBAL REAL ESTATE PLATFORM</div>
+<h1>Find Your World.<br>Explore Beyond Property.</h1>
+<p>Discover properties, explore new developments and experience real estate in a new way. Your global property journey starts here.</p>
+<div class="search">
+<input id="location" placeholder="Enter city or country">
+<select id="purpose">
+<option>Buy Property</option>
+<option>Rent Property</option>
+<option>Investment</option>
+</select>
+<button onclick="searchProperty()">Search</button>
+</div>
+</div>
+
+<main>
+<section id="buy">
+<h2>Discover Properties</h2>
+<p class="sub">Explore property opportunities around the world.</p>
+<div class="grid">
+<div class="card">
+<div class="photo">🏙️</div>
+<div class="info">
+<span class="tag">FOR SALE</span>
+<h3>Luxury City Apartment</h3>
+<p>Islamabad, Pakistan<br>2 Bedrooms · 2 Bathrooms</p>
+<div class="price">PKR 2.45 Crore</div>
+<button onclick="details('Luxury City Apartment')">View Details</button>
+</div>
+</div>
+<div class="card" id="rent">
+<div class="photo">🏡</div>
+<div class="info">
+<span class="tag">FOR RENT</span>
+<h3>Modern Family Villa</h3>
+<p>Dubai, UAE<br>4 Bedrooms · 4 Bathrooms</p>
+<div class="price">AED 145,000 / Year</div>
+<button onclick="details('Modern Family Villa')">View Details</button>
+</div>
+</div>
+<div class="card">
+<div class="photo">🌆</div>
+<div class="info">
+<span class="tag">NEW PROJECT</span>
+<h3>Skyline Residences</h3>
+<p>Kuala Lumpur, Malaysia<br>Premium Apartments</p>
+<div class="price">From $120,000</div>
+<button onclick="details('Skyline Residences')">View Details</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="panel">
+<h2>Developer & Agent Portal</h2>
+<p>Manage projects, upload properties, update prices, track availability and receive customer enquiries.</p>
+<button onclick="alert('Developer portal demo. Login system will be connected in the full version.')">Developer Dashboard</button>
+<button onclick="alert('Agent registration will be available in the full version.')">Join as Agent</button>
+</section>
+
+<section id="explore">
+<h2>Explore Properties in 3D</h2>
+<p class="sub">Select a floor to explore the building.</p>
+<div class="building">
+<div class="floor" onclick="floor(1)">Floor 1</div>
+<div class="floor" onclick="floor(2)">Floor 2</div>
+<div class="floor" onclick="floor(3)">Floor 3</div>
+<div class="floor" onclick="floor(4)">Floor 4</div>
+</div>
+<p id="floorInfo">Select a floor to see its information.</p>
+</section>
+
+<section class="panel">
+<h2>List Your Property</h2>
+<p>Are you an owner or property developer? Get started with NEXORA.</p>
+<input id="owner" placeholder="Your name">
+<input id="property" placeholder="Property details">
+<button onclick="submitProperty()">Submit</button>
+</section>
+</main>
+
+<footer>
+<div class="logo">NEX<span>O</span>RA</div>
+<p>Global Real Estate. One Connected World.</p>
+<p>© 2026 NEXORA. Demo Website.</p>
+</footer>
+
+<script>
+function searchProperty(){
+let place=document.getElementById('location').value;
+let purpose=document.getElementById('purpose').value;
+alert(purpose+" search for "+(place||"all locations")+". This is a demo search.");
+}
+function details(name){
+alert(name+" - Sample property details. Live property information will be connected later.");
+}
+function floor(number){
+document.getElementById('floorInfo').innerText="You selected Floor "+number+". Apartment details and prices will appear here.";
+}
+function submitProperty(){
+let name=document.getElementById('owner').value;
+let property=document.getElementById('property').value;
+if(!name||!property){alert("Please fill both fields.");return;}
+alert("Thank you "+name+". This is a demo form. No information has been sent.");
+}
+</script>
+</body>
+</html>
